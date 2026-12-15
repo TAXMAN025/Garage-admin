@@ -24,3 +24,6 @@ apps/api/src/generated/
 # local dev file storage (STORAGE_DRIVER=local)
 .storage/
 .storage-test/
+.vercel
+.env*
+!.env.example
