@@ -18,7 +18,7 @@ Node >= 22.11 and pnpm 10. The admin talks to the Garage API (from Garage-App) o
 
 ```bash
 pnpm install
-# optional: apps/admin/.env.local with GARAGE_API_URL=http://<api-host>:3000/v1 (default localhost)
+cp apps/admin/.env.example apps/admin/.env.local   # GARAGE_API_URL: where the Garage API runs
 pnpm dev:admin                                      # http://localhost:3001
 pnpm lint && pnpm typecheck
 ```
