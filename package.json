@@ -1,22 +1,18 @@
 {
-  "name": "garage",
+  "name": "garage-admin",
   "private": true,
   "packageManager": "pnpm@10.34.9",
   "engines": {
     "node": ">=22.11.0"
   },
   "scripts": {
-    "dev:api": "pnpm --filter api start:dev",
     "dev:admin": "pnpm --filter admin dev",
-    "dev:mobile": "pnpm --filter mobile start",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "infra:up": "docker compose -f infra/docker-compose.yml up -d",
-    "infra:down": "docker compose -f infra/docker-compose.yml down"
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@garage/config": "workspace:*",

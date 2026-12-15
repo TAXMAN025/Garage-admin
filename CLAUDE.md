@@ -1,5 +1,8 @@
 # CLAUDE.md — Garage
 
+> **This repository is the admin panel only** (`apps/admin` + shared `packages/`). The mobile app and API
+> live in the Garage-App repository; sections below about them describe the wider system.
+
 On-demand roadside assistance: customers book nearby mechanics (puncture, battery, towing, fuel, breakdown). Uber-style matching, but price = visit fee + labour + parts, with a revised quote the customer approves before work.
 
 ## Repo layout (pnpm + Turborepo monorepo)

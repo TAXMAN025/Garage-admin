@@ -1,38 +1,26 @@
-# Garage
+# Garage Admin
 
-On-demand roadside assistance for Surat. pnpm + Turborepo monorepo. Rules for contributors and agents are in [CLAUDE.md](CLAUDE.md); design docs are in [docs/](docs/).
+Operations panel for Garage roadside assistance (Next.js App Router + Tailwind), with the shared
+workspace packages it uses. The mobile app and API live in the **Garage-App** repository.
 
-| Path                       | What                                                   |
-| -------------------------- | ------------------------------------------------------ |
-| `apps/mobile`              | React Native CLI app (no Expo), one app for both roles |
-| `apps/api`                 | NestJS API (`/v1/...`, health at `/v1/health`)         |
-| `apps/admin`               | Next.js App Router + Tailwind admin panel (port 3001)  |
-| `packages/shared-types`    | Enums (JobStatus, VehicleType, ...) and DTO types      |
-| `packages/api-client`      | Typed fetch client and socket event names              |
-| `packages/validation`      | zod schemas                                            |
-| `packages/ui-tokens`       | Design tokens                                          |
-| `packages/config`          | Shared ESLint (flat), Prettier and tsconfig presets    |
-| `infra/docker-compose.yml` | Postgres 16 + PostGIS, Redis, MinIO                    |
+| Path                    | What                                                  |
+| ----------------------- | ----------------------------------------------------- |
+| `apps/admin`            | Admin panel (Next.js, port 3001)                      |
+| `packages/shared-types` | Shared types and enums (keep in sync with Garage-App) |
+| `packages/api-client`   | Typed fetch client for the Garage API                 |
+| `packages/validation`   | zod schemas                                           |
+| `packages/ui-tokens`    | Design tokens (Plus Jakarta Sans, azure palette)      |
+| `packages/config`       | Shared ESLint / TypeScript config                     |
 
-## Setup
+## Run
 
-Node >= 22.11, pnpm 10, JDK 17+ and the Android SDK (`ANDROID_HOME`) for the mobile app.
+Node >= 22.11 and pnpm 10. The admin talks to the Garage API (from Garage-App) on `http://localhost:3000`.
 
 ```bash
 pnpm install
-cp apps/api/.env.example apps/api/.env
-cp apps/admin/.env.example apps/admin/.env.local
-pnpm infra:up            # needs Docker
-pnpm dev:api             # :3000
-pnpm dev:admin           # :3001
-pnpm --filter mobile start
-pnpm --filter mobile android
+# optional: apps/admin/.env.local with GARAGE_API_URL=http://<api-host>:3000/v1 (default localhost)
+pnpm dev:admin                                      # http://localhost:3001
+pnpm lint && pnpm typecheck
 ```
 
-Checks: `pnpm lint && pnpm typecheck && pnpm test`.
-
-## Monorepo notes
-
-- `.npmrc` sets `node-linker=hoisted`, so every package is in the root `node_modules`. The Android Gradle files point there (`../../../node_modules`).
-- Workspace packages build to `dist/` (CommonJS + `.d.ts`) for the API and admin. Metro reads their TypeScript source through the `react-native` export condition, so mobile needs no build step.
-- The API is ESM and is tested with Vitest, because NestJS 12 ships ESM-only and Jest can't load it.
+The `packages/` folder is a copy of the one in Garage-App: change shared types or tokens in both.
